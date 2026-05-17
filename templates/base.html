@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}JDM Garage{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <div class="scanlines"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="{{ url_for('index') }}" class="nav-brand">
+      <span class="brand-icon">◈</span>
+      JDM<span>GARAGE</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="{{ url_for('index') }}"    class="{{ 'active' if active == 'inicio' }}">Inicio</a></li>
+      <li><a href="{{ url_for('catalogo') }}" class="{{ 'active' if active == 'catalogo' }}">Catálogo</a></li>
+      <li><a href="{{ url_for('contacto') }}" class="{{ 'active' if active == 'contacto' }} cta-link">Contacto</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- FLASH -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrapper">
+        {% for cat, msg in messages %}
+          <div class="flash flash--{{ cat }}">
+            <span>{{ msg }}</span>
+            <button onclick="this.parentElement.remove()">✕</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-brand">◈ JDM GARAGE</span>
+      <span class="footer-sep">|</span>
+      <span>Actividad 3 · Flask · Cultura JDM</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

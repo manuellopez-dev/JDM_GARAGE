@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Contacto — JDM Garage{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <p class="section-eyebrow">◈ CONTÁCTANOS</p>
+  <h1>¿Interesado en alguno?</h1>
+  <p>Cuéntanos qué auto te llama la atención y te respondemos con toda la información que necesitas.</p>
+</section>
+
+<section class="contact-section">
+
+  <form id="contactForm" method="POST" action="{{ url_for('contacto') }}" novalidate class="contact-form">
+
+    <div class="form-group {{ 'has-error' if errors.nombre }}">
+      <label for="nombre">Nombre completo <span class="req">*</span></label>
+      <input type="text" id="nombre" name="nombre"
+             value="{{ form_data.get('nombre','') }}"
+             placeholder="Tu nombre" minlength="3" required autocomplete="name"/>
+      <span class="field-error">{{ errors.nombre if errors.nombre else 'Mínimo 3 caracteres.' }}</span>
+    </div>
+
+    <div class="form-group {{ 'has-error' if errors.email }}">
+      <label for="email">Correo electrónico <span class="req">*</span></label>
+      <input type="email" id="email" name="email"
+             value="{{ form_data.get('email','') }}"
+             placeholder="correo@ejemplo.com" required autocomplete="email"/>
+      <span class="field-error">{{ errors.email if errors.email else 'Correo no válido.' }}</span>
+    </div>
+
+    <div class="form-group {{ 'has-error' if errors.modelo }}">
+      <label for="modelo">Modelo de interés <span class="req">*</span></label>
+      <select id="modelo" name="modelo" required>
+        <option value="" disabled {{ 'selected' if not form_data.get('modelo') }}>Selecciona un auto…</option>
+        {% for auto in autos %}
+        <option value="{{ auto.nombre }}" {{ 'selected' if form_data.get('modelo') == auto.nombre }}>
+          {{ auto.emoji }} {{ auto.nombre }}
+        </option>
+        {% endfor %}
+      </select>
+      <span class="field-error">{{ errors.modelo if errors.modelo else 'Selecciona un modelo.' }}</span>
+    </div>
+
+    <div class="form-group {{ 'has-error' if errors.mensaje }}">
+      <label for="mensaje">Mensaje <span class="req">*</span></label>
+      <textarea id="mensaje" name="mensaje" rows="5"
+                placeholder="¿Qué quieres saber? Modificaciones, disponibilidad, precio…"
+                minlength="10" required>{{ form_data.get('mensaje','') }}</textarea>
+      <span class="field-error">{{ errors.mensaje if errors.mensaje else 'Mínimo 10 caracteres.' }}</span>
+      <span class="char-count" id="charCount">0 / 10 mín.</span>
+    </div>
+
+    <div class="form-footer">
+      <p class="form-note"><span class="req">*</span> Campos obligatorios</p>
+      <button type="submit" class="btn btn--red btn--submit" id="submitBtn">
+        <span>Enviar mensaje</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/>
+        </svg>
+      </button>
+    </div>
+
+  </form>
+
+  <aside class="contact-aside">
+    <div class="aside-box">
+      <h3>🔧 ¿Por qué contactarnos?</h3>
+      <ul class="aside-list">
+        <li>Información técnica detallada</li>
+        <li>Historia y variantes del modelo</li>
+        <li>Guías de mantenimiento</li>
+        <li>Recomendaciones de tuning</li>
+        <li>Comunidad de entusiastas JDM</li>
+      </ul>
+    </div>
+    <div class="aside-box aside-box--dark">
+      <p class="aside-quote">"Si tienes que preguntar el precio, probablemente no es para ti.<br>Pero si te apasiona — absolútamente es para ti."</p>
+    </div>
+  </aside>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ auto.nombre }} — JDM Garage{% endblock %}
+
+{% block content %}
+
+<div class="detail-hero" style="--accent-car: {{ auto.color_tag }}">
+  <div class="detail-bg-emoji">{{ auto.emoji }}</div>
+  <div class="detail-content">
+    <a href="{{ url_for('catalogo') }}" class="back-link">← Volver al catálogo</a>
+    <span class="detail-tag" style="color: {{ auto.color_tag }}; border-color: {{ auto.color_tag }}">{{ auto.tag }}</span>
+    <h1>{{ auto.nombre }}</h1>
+    <p class="detail-year">{{ auto.año }}</p>
+    <p class="detail-desc">{{ auto.descripcion }}</p>
+    <a href="{{ url_for('contacto') }}" class="btn btn--red">Me interesa este auto →</a>
+  </div>
+</div>
+
+<section class="detail-specs-section">
+  <h2>Especificaciones técnicas</h2>
+  <div class="specs-table">
+    <div class="spec-item">
+      <span class="si-label">Motor</span>
+      <span class="si-value">{{ auto.motor }}</span>
+    </div>
+    <div class="spec-item">
+      <span class="si-label">Potencia</span>
+      <span class="si-value" style="color: {{ auto.color_tag }}">{{ auto.potencia }}</span>
+    </div>
+    <div class="spec-item">
+      <span class="si-label">Transmisión</span>
+      <span class="si-value">{{ auto.transmision }}</span>
+    </div>
+    <div class="spec-item">
+      <span class="si-label">Tracción</span>
+      <span class="si-value">{{ auto.traccion }}</span>
+    </div>
+    <div class="spec-item">
+      <span class="si-label">Peso</span>
+      <span class="si-value">{{ auto.peso }}</span>
+    </div>
+    <div class="spec-item">
+      <span class="si-label">Años de producción</span>
+      <span class="si-value">{{ auto.año }}</span>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

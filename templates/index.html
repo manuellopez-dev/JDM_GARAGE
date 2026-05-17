@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}JDM Garage — Inicio{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">TOUGE</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">◈ Cultura JDM · Japan Domestic Market</p>
+    <h1 class="hero-title">Los autos que<br><em>definieron una era</em></h1>
+    <p class="hero-sub">Skyline GT-R R34. Supra MK4. RX-7 FD. Los legendarios deportivos japoneses que cambiaron para siempre la historia del automovilismo.</p>
+    <div class="hero-btns">
+      <a href="{{ url_for('catalogo') }}" class="btn btn--red">Ver catálogo →</a>
+      <a href="{{ url_for('contacto') }}" class="btn btn--outline">Contáctanos</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">6</span>
+      <span class="stat-label">Leyendas JDM</span>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <span class="stat-num">280+</span>
+      <span class="stat-label">HP en stock</span>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <span class="stat-num">90s</span>
+      <span class="stat-label">Golden Era</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED CARS -->
+<section class="section">
+  <div class="section-header">
+    <p class="section-eyebrow">◈ DESTACADOS</p>
+    <h2>Los más buscados</h2>
+  </div>
+  <div class="cars-grid">
+    {% for auto in autos %}
+    <a href="{{ url_for('detalle', auto_id=auto.id) }}" class="car-card">
+      <div class="car-card-tag" style="color: {{ auto.color_tag }}; border-color: {{ auto.color_tag }}">{{ auto.tag }}</div>
+      <div class="car-card-emoji">{{ auto.emoji }}</div>
+      <div class="car-card-body">
+        <h3>{{ auto.nombre }}</h3>
+        <p class="car-year">{{ auto.año }}</p>
+        <p class="car-motor">{{ auto.motor }}</p>
+        <span class="car-link">Ver ficha técnica →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="section-footer">
+    <a href="{{ url_for('catalogo') }}" class="btn btn--outline">Ver todos los autos →</a>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="manifesto-inner">
+    <p class="manifesto-quote">"No son solo autos. Son la razón por la que aprendiste mecánica a los 15 años, la razón por la que buscabas posters en internet y la razón por la que todavía sueñas con el sonido de un RB26."</p>
+    <p class="manifesto-attr">— Cada entusiasta JDM alguna vez</p>
+  </div>
+</section>
+
+{% endblock %}

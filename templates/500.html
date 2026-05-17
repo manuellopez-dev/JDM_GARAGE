@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}500 — JDM Garage{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <div class="error-emoji">💥</div>
+  <div class="error-code">500</div>
+  <h1>El motor se fundió</h1>
+  <p>Error interno del servidor. No es tu culpa — algo falló bajo el capó. Intenta de nuevo en un momento.</p>
+  <div class="error-btns">
+    <a href="{{ url_for('index') }}" class="btn btn--red">← Ir al inicio</a>
+  </div>
+</section>
+{% endblock %}

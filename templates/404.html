@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}404 — JDM Garage{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <div class="error-emoji">🔍</div>
+  <div class="error-code">404</div>
+  <h1>Este auto no está en el garage</h1>
+  <p>La ruta que buscas no existe. Quizás fue importada a otro país, o simplemente nunca llegó al JDM market.</p>
+  <div class="error-btns">
+    <a href="{{ url_for('index') }}" class="btn btn--red">← Ir al inicio</a>
+    <a href="{{ url_for('catalogo') }}" class="btn btn--outline">Ver catálogo</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Catálogo — JDM Garage{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <p class="section-eyebrow">◈ CATÁLOGO COMPLETO</p>
+  <h1>El Garage</h1>
+  <p>Seis leyendas de la era dorada JDM. Cada una un capítulo diferente de la historia.</p>
+</section>
+
+<section class="catalog-section">
+  <div class="catalog-grid">
+    {% for auto in autos %}
+    <a href="{{ url_for('detalle', auto_id=auto.id) }}" class="catalog-card">
+      <div class="cc-header" style="border-left: 3px solid {{ auto.color_tag }}">
+        <div class="cc-left">
+          <span class="cc-emoji">{{ auto.emoji }}</span>
+          <div>
+            <h3>{{ auto.nombre }}</h3>
+            <p class="cc-year">{{ auto.año }}</p>
+          </div>
+        </div>
+        <span class="cc-tag" style="color: {{ auto.color_tag }}; border-color: {{ auto.color_tag }}40; background: {{ auto.color_tag }}10">{{ auto.tag }}</span>
+      </div>
+      <div class="cc-specs">
+        <div class="spec-row">
+          <span class="spec-k">Motor</span>
+          <span class="spec-v">{{ auto.motor }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Potencia</span>
+          <span class="spec-v">{{ auto.potencia }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Tracción</span>
+          <span class="spec-v">{{ auto.traccion }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Peso</span>
+          <span class="spec-v">{{ auto.peso }}</span>
+        </div>
+      </div>
+      <p class="cc-desc">{{ auto.descripcion[:120] }}…</p>
+      <span class="cc-cta">Ficha completa →</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}
